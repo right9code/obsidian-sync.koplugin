@@ -5,7 +5,7 @@ Sync logic for Obsidian Sync.
 local LuaSettings = require("luasettings")
 local DataStorage = require("datastorage")
 local logger = require("logger")
-local webdav = require("webdav")
+local webdav = require("obsidian_sync_webdav")
 
 local function load_lfs()
     local ok, lfs = pcall(require, "libs/libkoreader-lfs")

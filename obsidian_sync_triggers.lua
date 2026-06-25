@@ -6,7 +6,7 @@ local UIManager = require("ui/uimanager")
 local InfoMessage = require("ui/widget/infomessage")
 local logger = require("logger")
 local _ = require("gettext")
-local settings = require("settings")
+local settings = require("obsidian_sync_settings")
 
 local AUTO_TRIGGER_NET_RETRY_INTERVAL_SECS = 5
 local AUTO_TRIGGER_NET_RETRY_MAX = 6

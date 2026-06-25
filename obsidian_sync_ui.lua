@@ -10,7 +10,7 @@ local SpinWidget = require("ui/widget/spinwidget")
 local MultiInputDialog = require("ui/widget/multiinputdialog")
 local ButtonDialogTitle = require("ui/widget/buttondialogtitle")
 local ConfirmBox = require("ui/widget/confirmbox")
-local settings = require("settings")
+local settings = require("obsidian_sync_settings")
 local T = require("ffi/util").template
 local _ = require("gettext")
 
@@ -90,7 +90,7 @@ function edit_vault_webdav(plugin, vault_id, on_done)
                     local a = (fields and fields[1]) and tostring(fields[1]) or ""
                     local u = (fields and fields[2]) and tostring(fields[2]) or ""
                     local p = (fields and fields[3]) and tostring(fields[3]) or ""
-                    local webdav = require("webdav")
+                    local webdav = require("obsidian_sync_webdav")
                     a = a:gsub("^%s+", ""):gsub("%s+$", "")
                     if a ~= "" and not webdav.url_has_host(a) then
                         UIManager:show(InfoMessage:new{
@@ -543,7 +543,7 @@ local function set_cooldown()
 end
 
 local function set_resume_settle()
-    local triggers = require("triggers")
+    local triggers = require("obsidian_sync_triggers")
     make_spin_setting({
         title = _("Wake settle delay (seconds)"),
         info = _("How long to wait after the device wakes before starting an auto-sync. Filters brief system wakes so they don't trigger unnecessary connection sequences. 0 disables the gate."),

@@ -7,8 +7,8 @@ local InfoMessage = require("ui/widget/infomessage")
 local ButtonDialogTitle = require("ui/widget/buttondialogtitle")
 local Event = require("ui/event")
 local logger = require("logger")
-local sync = require("sync")
-local settings = require("settings")
+local sync = require("obsidian_sync_sync")
+local settings = require("obsidian_sync_settings")
 local T = require("ffi/util").template
 local _ = require("gettext")
 
@@ -273,7 +273,7 @@ local function run_planned(plan_fn, ctx, opts)
     local on_action_failure = opts.on_action_failure
     local on_done = opts.on_done
 
-    local triggers = require("triggers")
+    local triggers = require("obsidian_sync_triggers")
     triggers.acquire_sync_lock()
 
     local syncing_msg
